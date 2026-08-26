@@ -1,0 +1,12 @@
+# The dsh-llm-extra-retry bundle patch: one extra recovery listener on the
+# agent/request-error waterfall that handles ONLY the `PI_AI_ERROR` failure
+# code (dsh-llm-retry's fallback classification for unrecognized upstream
+# error text, which the built-in default policy does not retry).
+#
+# Loader rules (see dsh-web-search-openai/cordis.patch.yml for the full list):
+#   * Insert ONLY row ids that no earlier layer creates. `llm-extra-retry`
+#     is new; do not re-insert ids owned by @deepseek-ai/dsh-base.
+
+- insert:
+    - id: llm-extra-retry
+      name: dsh-llm-extra-retry
